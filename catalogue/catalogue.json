@@ -1,0 +1,33 @@
+{
+	"sources":[{
+		"name": "Free Web Novel",
+		"baseUrl": "https://freewebnovel.com",
+		"lang": "EN",
+		"config": {
+			"list.url": "/sort/latest-novel/{page}",
+			"list.item": ".col-content .li .con",
+			"list.title": "h3.tit",
+			"list.link": "h3.tit a@href",
+			"list.cover": ".pic picture img@src",
+			"list.nextPage": ".col-content .pages ul li span:nth-child(1) a:nth-last-child(2)@href",
+			"search.url": "/search?keyword={query}",
+			"search.item": ".col-content .li-row .li .con",
+			"novel.title": "h1.tit",
+			"novel.author": ".item:has(span[title=Author]) .right a",
+			"novel.cover": ".m-imgtxt .pic:has(picture) picture img@src",
+			"novel.status": ".item:has(span[title=Status]) .right a",
+			"novel.summary": ".col-content .m-desc .txt p",
+			"novel.tags": ".item:has(span[title=Genre]) .right a",
+			"chapters.item": "#idData li",
+			"chapters.title": "a",
+			"chapters.link": "a@href",
+			"chapters.pageUrl": "?ajax=chapters&page={page}",
+			"chapters.nextPage": "",
+			"chapter.title": ".top:has(h1.tit) span.chapter",
+			"chapter.content": "#article p",
+			"chapter.remove": "",
+			"chapter.next": "li.reader-next-item a@href"
+		},
+		"custom": []
+	}]
+}
