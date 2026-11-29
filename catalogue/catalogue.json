@@ -31,8 +31,39 @@
 				"chapter.next": "li.reader-next-item a@href"
 			},
 			"custom": []
-		},
-		{
+		}, {
+			"name": "Read Novel Full",
+			"baseUrl": "https://readnovelfull.com",
+			"type": "novel",
+			"lang": "EN",
+			"config": {
+				"list.url": "/novel-list/latest-release-novel?page={page}",
+				"list.item": ".archive .list .row",
+				"list.title": "h3.novel-title a",
+				"list.link": "h3.novel-title a@href",
+				"list.cover": "img.cover@src",
+				"list.coverReplace": "",
+				"list.nextPage": "ul.pagination li.next a@href",
+				"search.url": "/novel-list/search?keyword={query}&page={page}",
+				"search.item": ".archive .list .row",
+				"novel.title": ".desc:has(.rate-info) h3.title",
+				"novel.author": "ul.info.info-meta a[href*=\"/authors/\"]",
+				"novel.cover": ".books .book img@src",
+				"novel.status": "ul.info.info-meta a.text-primary",
+				"novel.summary": "#tab-description p",
+				"novel.tags": "ul.info.info-meta a[href*=\"/genres/\"]",
+				"chapters.item": "#list-chapter ul.list-chapter li",
+				"chapters.title": "a span",
+				"chapters.link": "a@href",
+				"chapters.pageUrl": "",
+				"chapters.nextPage": "",
+				"chapter.title": "#chr-content h3",
+				"chapter.content": "#chr-content p",
+				"chapter.remove": "",
+				"chapter.next": "#chr-nav-top a#next_chap@href"
+			},
+			"custom": []
+		}, {
 			"name": "Asura Scans",
 			"baseUrl": "https://asurascans.com",
 			"type": "comic",
