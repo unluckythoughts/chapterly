@@ -3,6 +3,7 @@
 		"name": "Free Web Novel",
 		"baseUrl": "https://freewebnovel.com",
 		"lang": "EN",
+		"type": "novel",
 		"config": {
 			"list.url": "/sort/latest-novel/{page}",
 			"list.item": ".col-content .li .con",
