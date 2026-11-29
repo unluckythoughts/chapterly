@@ -183,7 +183,7 @@ section.feature + section.feature { border-top: 1px solid var(--line); }
 
 .lock-demo { display: flex; align-items: center; gap: 22px; }
 .lock-tile { width: 92px; height: 92px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 12px 30px -10px rgba(20,22,27,.25); display: grid; place-items: center; flex: none; }
-.lock-tile img { width: 76px; height: 76px; }
+.lock-tile img { width: 92px; height: 92px; border-radius: 24px; }
 .lock-copy b { font: 600 18px var(--serif); display: block; }
 .lock-copy span { font-size: 13px; color: var(--muted); }
 .pin { display: flex; gap: 10px; margin-top: 12px; }
