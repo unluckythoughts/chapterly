@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapterly — A quiet home for web novels</title>
+<meta name="description" content="Chapterly gathers serialized novels from the sites you read, tracks every new chapter, and gives you a calm, beautiful reader — with read-aloud, offline downloads and text clean-up built in.">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0C10" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Chapterly — A quiet home for web novels">
+<meta property="og:description" content="Track every chapter. Read without the clutter. Listen when your eyes are tired.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Lora:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<script>
+  try { var t = localStorage.getItem('chapterly-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+
+<!-- ═════════ SVG sprite ═════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1.2"/><rect x="14" y="4.5" width="4" height="15" rx="1.2"/></g></symbol>
+    <symbol id="i-back15" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 6L5 12l6 6"/><path d="M19 6l-6 6 6 6"/></g></symbol>
+    <symbol id="i-fwd15" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6l6 6-6 6"/><path d="M5 6l6 6-6 6"/></g></symbol>
+    <symbol id="i-lib" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h3v16H5a1 1 0 0 1-1-1z"/><path d="M8 4h4v16H8"/><path d="M14.5 5.2l3.4-.9 3 14.5-3.4.9z"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></g></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevr" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></g></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-head" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-wifioff" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 4.6-2.9M10.2 5.1A15 15 0 0 1 22 8.5M5 12a10 10 0 0 1 4-2.3M14.6 9.9A10 10 0 0 1 19 12M8.5 15.5a5 5 0 0 1 7 0"/><path d="M3 3l18 18"/></g><circle cx="12" cy="19" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
+    <symbol id="i-eraser" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M9 7V5h6v2"/><path d="M4 12h16"/><path d="M8 17h8"/></g></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></g></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></g></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.8zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></symbol>
+    <symbol id="i-gplay" viewBox="0 0 24 24"><path fill="currentColor" d="M4.2 2.6c-.3.3-.4.7-.4 1.2v16.4c0 .5.1.9.4 1.2l9.2-9.4zm10.5 7.9L6.2 1.9l10.6 6.1zm0 3L16.8 16 6.2 22.1zm5.5-2.6-2.6-1.5-2.3 2.6 2.3 2.6 2.6-1.5c.8-.5.8-1.7 0-2.2z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="30" height="30">Chapterly</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#library">Library</a>
+      <a href="#reader">Reader</a>
+      <a href="#listen">Read aloud</a>
+      <a href="#sources">Sources</a>
+      <a href="#more">More</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode"><svg width="18" height="18"><use href="#i-moon"/></svg></button>
+    <a class="btn btn-primary btn-sm get" href="#download">Get Chapterly</a>
+  </div>
+</header>
+
+<main>
+<!-- ═════════ HERO ═════════ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">A novel reader for iOS &amp; Android</span>
+      <h1>Every chapter,<br>in one <em>quiet</em> place.</h1>
+      <p class="lede">Chapterly gathers the serialized novels you follow from across the web, tells you the moment a new chapter lands, and opens it in a calm, beautifully set reader — no ads, no pop-ups, no clutter.</p>
+      <div class="ctas">
+        <!-- TODO: replace href with the App Store listing -->
+        <a class="btn btn-primary store" href="#download"><svg width="20" height="20"><use href="#i-apple"/></svg><span><small>Download on the</small><span>App Store</span></span></a>
+        <!-- TODO: replace href with the Google Play listing -->
+        <a class="btn btn-ghost store" href="#download"><svg width="18" height="18"><use href="#i-gplay"/></svg><span><small>Get it on</small><span>Google Play</span></span></a>
+      </div>
+      <div class="meta">
+        <span><svg width="16" height="16"><use href="#i-wifioff"/></svg>Reads offline</span>
+        <span><svg width="16" height="16"><use href="#i-head"/></svg>Read aloud</span>
+        <span><svg width="16" height="16"><use href="#i-lock"/></svg>Face ID &amp; PIN lock</span>
+      </div>
+    </div>
+
+    <div class="hero-stage" role="img" aria-label="Chapterly on two phones: the Library screen with reading progress, and the dark-themed reader showing chapter 46, The Salt Road.">
+      <!-- Library (light) -->
+      <div class="device d1" aria-hidden="true"><div class="frame">
+        <div class="scr">
+          <div class="s-top"></div>
+          <div class="s-head">
+            <h4 class="s-h1">Library</h4>
+            <div class="s-icons"><span class="s-ib chip"><svg width="22" height="22"><use href="#i-moon"/></svg></span><span class="s-ib"><svg width="22" height="22"><use href="#i-refresh"/></svg></span><span class="s-ib"><svg width="22" height="22"><use href="#i-search"/></svg></span></div>
+          </div>
+          <div class="s-body">
+            <div class="s-card">
+              <div class="cov" style="--c:#2F4B7C;width:88px;flex:none;padding:10px"><b>The Lantern Cartographer</b><small style="font-size:9px">M. Ardent</small></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:6px;min-width:0">
+                <div class="s-kicker">Continue reading</div>
+                <div class="s-title">The Lantern Cartographer</div>
+                <div class="s-mu" style="font-size:13px">Ch. 46 · The Salt Road · 12%</div>
+                <div class="s-bar" style="margin-top:4px"><i style="width:94%"></i></div>
+                <div class="s-mu" style="font-size:12px">45 of 48 chapters read</div>
+                <span class="s-pill" style="margin-top:auto"><svg width="14" height="14"><use href="#i-play"/></svg>Resume</span>
+              </div>
+            </div>
+            <div class="s-stats">
+              <div><b>37</b><span>chapters this week</span></div>
+              <div><b>6 days</b><span>reading streak</span></div>
+              <div><b>14 h</b><span>listened with TTS</span></div>
+            </div>
+            <div class="s-chips"><span class="on">All · 6</span><span>Reading · 3</span><span>Finished · 2</span><span>Not started · 1</span></div>
+            <div class="s-grid">
+              <div><div class="cov" style="--c:#2F4B7C"><b>The Lantern Cartographer</b><small>M. Ardent</small><span class="nw">3 new</span></div><div class="s-bar"><i style="width:94%"></i></div><div class="nm">The Lantern Cartographer</div><div class="pr">45 / 48</div></div>
+              <div><div class="cov" style="--c:#7C2F3A"><b>Ashes of the Ninth Court</b><small>Ilse Varn</small><span class="nw">12 new</span></div><div class="s-bar"><i style="width:38%"></i></div><div class="nm">Ashes of the Ninth Court</div><div class="pr">120 / 312</div></div>
+              <div><div class="cov" style="--c:#2F6B5E"><b>The Quiet Engine</b><small>Tomas Reyl</small></div><div class="s-bar"><i style="width:14%"></i></div><div class="nm">The Quiet Engine</div><div class="pr">12 / 86</div></div>
+            </div>
+          </div>
+          <div class="s-tab">
+            <span class="on"><svg width="22" height="22"><use href="#i-lib"/></svg>Library</span>
+            <span><svg width="22" height="22"><use href="#i-globe"/></svg>Sources</span>
+            <span><svg width="22" height="22"><use href="#i-clock"/></svg>History</span>
+            <span><svg width="22" height="22"><use href="#i-sliders"/></svg>Settings</span>
+          </div>
+        </div>
+      </div></div>
+
+      <!-- Reader (dark) -->
+      <div class="device d2" aria-hidden="true"><div class="frame">
+        <div class="scr r-dark">
+          <div class="s-rhead">
+            <span class="s-ib"><svg width="22" height="22"><use href="#i-chev"/></svg></span>
+            <div class="t"><small>The Lantern Cartographer</small><b>46 · The Salt Road</b></div>
+            <span class="s-ib aa">Aa</span>
+            <span class="s-ib"><svg width="22" height="22"><use href="#i-head"/></svg></span>
+          </div>
+          <div class="s-text">
+            <header><small>Chapter 46</small><h5>The Salt Road</h5><i></i></header>
+            <p>Wren reached the salt road an hour before dawn, when the flats were still the colour of slate. The lantern on her pack had burned down to a blue thread. She did not trust it to last until the inn.</p>
+            <p>Behind her, the city of Hollin had folded itself back into the fog. Somewhere in it, Master Oduya would be waking to an empty workshop and a missing chart. She tried not to picture his face.</p>
+            <p>The chart itself was rolled inside her coat, warm against her ribs. It was the only map in the archive that showed the road at all.</p>
+          </div>
+          <div class="s-foot"><span>46 / 48</span><div class="s-bar"><i style="width:12%"></i></div><span>12%</span></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ STRIP ═════════ -->
+<div class="strip">
+  <div class="wrap">
+    <div><b><svg width="18" height="18"><use href="#i-bell"/></svg>Track</b><span>New chapters surface in your Library automatically.</span></div>
+    <div><b><svg width="18" height="18"><use href="#i-type"/></svg>Read</b><span>Four typefaces, three themes, your spacing.</span></div>
+    <div><b><svg width="18" height="18"><use href="#i-head"/></svg>Listen</b><span>Sentence-by-sentence read aloud.</span></div>
+    <div><b><svg width="18" height="18"><use href="#i-wifioff"/></svg>Offline</b><span>Download chapters for the commute.</span></div>
+    <div><b><svg width="18" height="18"><use href="#i-eraser"/></svg>Clean</b><span>Hide watermarks and notes with rules.</span></div>
+  </div>
+</div>
+
+<!-- ═════════ LIBRARY ═════════ -->
+<section class="feature" id="library">
+  <div class="wrap">
+    <div class="copy reveal">
+      <span class="eyebrow">Library</span>
+      <h2>Always know where you left off.</h2>
+      <p class="lede">Every novel you follow lives on one shelf, with progress at a glance and a badge the moment the author posts. One tap resumes exactly where you stopped — down to the paragraph.</p>
+      <ul class="points">
+        <li><span class="ic"><svg width="18" height="18"><use href="#i-bell"/></svg></span><div><b>New chapter badges</b><span>Chapterly checks your sources and flags what's new — no more refreshing five sites.</span></div></li>
+        <li><span class="ic"><svg width="18" height="18"><use href="#i-check"/></svg></span><div><b>Chapter-level progress</b><span>Read, current, downloaded, new: every chapter carries its own state.</span></div></li>
+        <li><span class="ic"><svg width="18" height="18"><use href="#i-clock"/></svg></span><div><b>Reading streaks &amp; history</b><span>A gentle record of what you read this week, and how long you listened.</span></div></li>
+      </ul>
+    </div>
+    <div class="visual reveal" role="img" aria-label="The novel page for The Lantern Cartographer, with a Continue button for chapter 46 and a chapter list showing new, current and read chapters.">
+      <div class="device" aria-hidden="true"><div class="frame">
+        <div class="scr">
+          <div class="s-nav">
+            <span class="s-ib"><svg width="22" height="22"><use href="#i-chev"/></svg></span>
+            <div style="display:flex;gap:2px"><span class="s-ib"><svg width="22" height="22"><use href="#i-dl"/></svg></span><span class="s-ib"><svg width="22" height="22"><use href="#i-more"/></svg></span></div>
+          </div>
+          <div class="s-body" style="gap:16px">
+            <div class="s-nd">
+              <div class="cov" style="--c:#2F4B7C"><b>The Lantern Cartographer</b><small style="font-size:9px">M. Ardent</small></div>
+              <div style="padding-top:4px"><h5>The Lantern Cartographer</h5><div class="s-mu" style="margin-top:6px">M. Ardent</div>
+                <div class="s-tags"><span>Ongoing</span><span>48 ch</span><span>Ember Library</span></div></div>
+            </div>
+            <div class="s-cont"><div class="go"><b>Continue · Ch. 46</b><small>The Salt Road · 12% read</small></div><div class="bk"><svg width="22" height="22"><use href="#i-bookmark"/></svg></div></div>
+            <div style="display:flex;align-items:center;gap:10px"><div class="s-bar" style="flex:1"><i style="width:94%"></i></div><span class="s-mu" style="font-size:12px">45 / 48 read</span></div>
+            <p class="s-mu" style="margin:0;font-size:14px;line-height:1.6">An apprentice mapmaker steals the one chart in Hollin's archive that shows a road past the shoreline — and follows it to find out why every other map stops at the sea.</p>
+            <div>
+              <div class="s-chh"><b>Chapters</b><small>3 unread · 40 downloaded</small></div>
+              <div class="s-chs">
+                <div><span class="n">48</span><span class="tt"><b>A Map With No Edges</b><small>Downloaded · Today</small></span><span class="badge">NEW</span></div>
+                <div><span class="n">47</span><span class="tt"><b>What the Tide Kept</b><small>Downloaded · Today</small></span><span class="badge">NEW</span></div>
+                <div class="cur"><span class="n">46</span><span class="tt"><b>The Salt Road</b><small>Reading · 12%</small></span><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--ln)" stroke-width="3"/><path d="M12 3a9 9 0 0 1 6.1 2.4" fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round"/></svg></div>
+                <div class="rd"><span class="n">45</span><span class="tt"><b>Oduya’s Workshop</b><small>Read · 6 days ago</small></span><svg width="18" height="18" style="color:var(--dn)"><use href="#i-check"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ READER ═════════ -->
+<section class="feature flip tint" id="reader">
+  <div class="wrap">
+    <div class="copy reveal">
+      <span class="eyebrow">Reader</span>
+      <h2>Typeset like a book, not a web page.</h2>
+      <p class="lede">Chapters flow one into the next, so a long arc reads like a single volume. Tune the size, typeface, line spacing and margins until the page feels right — Chapterly remembers.</p>
+      <div class="switcher" aria-label="Try the reader">
+        <span class="label">Try it — change the page on the phone:</span>
+        <div class="seg" role="group" aria-label="Reader theme">
+          <button type="button" data-rtheme="r-light" aria-pressed="false"><span class="sw" style="background:#FFFFFF"></span>Light</button>
+          <button type="button" data-rtheme="r-sepia" aria-pressed="true"><span class="sw" style="background:#F5EDDC"></span>Sepia</button>
+          <button type="button" data-rtheme="r-dark" aria-pressed="false"><span class="sw" style="background:#121317"></span>Dark</button>
+        </div>
+        <div class="seg" role="group" aria-label="Reader typeface">
+          <button type="button" data-rfont="Literata" aria-pressed="true" style="font-family:Literata,serif">Literata</button>
+          <button type="button" data-rfont="Lora" aria-pressed="false" style="font-family:Lora,serif">Lora</button>
+          <button type="button" data-rfont="Inter" aria-pressed="false" style="font-family:Inter,sans-serif">Inter</button>
+          <button type="button" data-rfont="Atkinson Hyperlegible" aria-pressed="false" style="font-family:'Atkinson Hyperlegible',sans-serif">Atkinson</button>
+        </div>
+      </div>
+    </div>
+    <div class="visual reveal" role="img" aria-label="The Chapterly reader with the text settings sheet open: size, font, line spacing, margins and page theme.">
+      <div class="device" aria-hidden="true"><div class="frame">
+        <div class="scr r-sepia" id="demoReader">
+          <div class="s-rhead">
+            <span class="s-ib"><svg width="22" height="22"><use href="#i-chev"/></svg></span>
+            <div class="t"><small>The Lantern Cartographer</small><b>46 · The Salt Road</b></div>
+            <span class="s-ib aa act">Aa</span>
+            <span class="s-ib"><svg width="22" height="22"><use href="#i-head"/></svg></span>
+          </div>
+          <div class="s-text" id="demoText">
+            <header><small>Chapter 46</small><h5>The Salt Road</h5><i></i></header>
+            <p>Wren reached the salt road an hour before dawn, when the flats were still the colour of slate. The lantern on her pack had burned down to a blue thread. She did not trust it to last until the inn.</p>
+            <p>Behind her, the city of Hollin had folded itself back into the fog.</p>
+          </div>
+          <div class="s-scrim"></div>
+          <div class="s-sheet">
+            <div class="s-grab"></div>
+            <h6>Text settings <span>Reset</span></h6>
+            <div class="s-row"><span class="lb">Size</span><div class="s-size"><span class="a" style="font-size:14px">A−</span><span>18 px</span><span class="a" style="font-size:20px">A+</span></div></div>
+            <div class="s-row" style="align-items:flex-start"><span class="lb" style="padding-top:18px">Font</span>
+              <div class="s-fonts" id="demoFonts">
+                <span class="on" data-f="Literata" style="font-family:Literata,serif">Aa<small>Literata</small></span>
+                <span data-f="Lora" style="font-family:Lora,serif">Aa<small>Lora</small></span>
+                <span data-f="Inter" style="font-family:Inter,sans-serif">Aa<small>Inter</small></span>
+                <span data-f="Atkinson Hyperlegible" style="font-family:'Atkinson Hyperlegible',sans-serif">Aa<small>Atkinson</small></span>
+              </div>
+            </div>
+            <div class="s-row"><span class="lb">Spacing</span><div class="s-seg" style="grid-template-columns:repeat(4,1fr)"><span>1.4</span><span class="on">1.6</span><span>1.8</span><span>2.0</span></div></div>
+            <div class="s-row"><span class="lb">Margins</span><div class="s-seg" style="grid-template-columns:repeat(3,1fr)"><span>Narrow</span><span class="on">Normal</span><span>Wide</span></div></div>
+            <div class="s-row"><span class="lb">Theme</span>
+              <div class="s-themes" id="demoThemes">
+                <span data-t="r-light" style="background:#FFFFFF;color:#1C1D21">Light</span>
+                <span data-t="r-sepia" class="on" style="background:#F5EDDC;color:#3A2E22">Sepia</span>
+                <span data-t="r-dark" style="background:#121317;color:#D8DAE0">Dark</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ LISTEN ═════════ -->
+<section class="feature" id="listen">
+  <div class="wrap">
+    <div class="copy reveal">
+      <span class="eyebrow">Read aloud</span>
+      <h2>When your eyes are done, keep listening.</h2>
+      <p class="lede">Hand the chapter to your phone's voice and Chapterly follows along, highlighting each sentence as it's spoken. Tap any sentence to jump there; it rolls straight on into the next chapter.</p>
+      <ul class="points">
+        <li><span class="ic"><svg width="18" height="18"><use href="#i-head"/></svg></span><div><b>Sentence highlighting</b><span>Never lose your place between reading and listening.</span></div></li>
+        <li><span class="ic"><svg width="18" height="18"><use href="#i-fwd15"/></svg></span><div><b>0.75× to 2× speed</b><span>Skip back or ahead a sentence at a time.</span></div></li>
+        <li><span class="ic"><svg width="18" height="18"><use href="#i-eraser"/></svg></span><div><b>Hears the clean text</b><span>Your hide &amp; replace rules apply before a word is spoken.</span></div></li>
+      </ul>
+    </div>
+    <div class="visual reveal" role="img" aria-label="The reader in sepia with read-aloud playing; the current sentence is highlighted and a player sheet shows speed controls.">
+      <div class="device" aria-hidden="true"><div class="frame">
+        <div class="scr r-sepia">
+          <div class="s-rhead">
+            <span class="s-ib"><svg width="22" height="22"><use href="#i-chev"/></svg></span>
+            <div class="t"><small>The Lantern Cartographer</small><b>46 · The Salt Road</b></div>
+            <span class="s-ib aa">Aa</span>
+            <span class="s-ib act"><svg width="22" height="22"><use href="#i-head"/></svg></span>
+          </div>
+          <div class="s-text">
+            <header><small>Chapter 46</small><h5>The Salt Road</h5><i></i></header>
+            <p>Behind her, the city of Hollin had folded itself back into the fog. Somewhere in it, Master Oduya would be waking to an empty workshop and a missing chart. <mark>She tried not to picture his face.</mark></p>
+            <p>The chart itself was rolled inside her coat, warm against her ribs.</p>
+          </div>
+          <div class="s-sheet s-tts">
+            <div class="s-grab"></div>
+            <div class="now"><b>Chapter 46 · The Salt Road</b><small>Reading aloud · sentence 5 of 14</small></div>
+            <div class="s-bar" style="height:4px"><i style="width:34%"></i></div>
+            <div class="s-ctrl"><svg width="26" height="26"><use href="#i-back15"/></svg><span class="s-play"><svg width="26" height="26"><use href="#i-pause"/></svg></span><svg width="26" height="26"><use href="#i-fwd15"/></svg></div>
+            <div class="s-row"><span class="lb">Speed</span><div class="s-seg" style="grid-template-columns:repeat(5,1fr)"><span>0.75×</span><span>1×</span><span class="on">1.25×</span><span>1.5×</span><span>2×</span></div></div>
+            <div class="s-hint">Tap a sentence to read from there</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ SOURCES ═════════ -->
+<section class="feature flip tint" id="sources">
+  <div class="wrap">
+    <div class="copy reveal">
+      <span class="eyebrow">Sources</span>
+      <h2>Bring the sites you already read.</h2>
+      <p class="lede">A source is any website Chapterly can read from. Pick one from the catalogue, or add your own by URL and describe where the title, chapters and text live with simple CSS selectors. Search across every source at once.</p>
+<pre class="code" aria-label="Example source configuration"><span class="c">// a source, in a few lines</span>
+<span class="k">"novel.title"</span>:     <span class="s">"h1.tit"</span>,
+<span class="k">"novel.author"</span>:    <span class="s">".item .right a"</span>,
+<span class="k">"chapters.item"</span>:   <span class="s">"#idData li"</span>,
+<span class="k">"chapter.content"</span>: <span class="s">"#article p"</span>,
+<span class="k">"chapter.next"</span>:    <span class="s">"li.reader-next-item a@href"</span></pre>
+    </div>
+    <div class="visual reveal" role="img" aria-label="The Sources screen listing four sources with their status, a cross-source search field, and quick lists for Popular and Latest updates.">
+      <div class="device" aria-hidden="true"><div class="frame">
+        <div class="scr">
+          <div class="s-top"></div>
+          <div class="s-head">
+            <h4 class="s-h1">Sources</h4>
+            <span class="s-pill" style="padding:0 14px;gap:6px"><svg width="16" height="16"><use href="#i-plus"/></svg>Add source</span>
+          </div>
+          <div class="s-search"><svg width="18" height="18"><use href="#i-search"/></svg>Search novels across all sources</div>
+          <div class="s-body" style="padding-top:16px">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="s-sec">Your sources · 4<span>Edit</span></div>
+              <div class="s-list">
+                <div class="s-src"><span class="tile" style="--c:#B4532A">E</span><div class="inf"><b>Ember Library</b><em>EN</em><small>emberlibrary.example · 3 in library</small></div><span class="st" style="--k:var(--dn)">Online</span><svg width="18" height="18" style="color:var(--mu)"><use href="#i-chevr"/></svg></div>
+                <div class="s-src"><span class="tile" style="--c:#2F4B7C">Q</span><div class="inf"><b>Quillpost</b><em>EN</em><small>quillpost.example · 2 in library</small></div><span class="st" style="--k:var(--dn)">Online</span><svg width="18" height="18" style="color:var(--mu)"><use href="#i-chevr"/></svg></div>
+                <div class="s-src"><span class="tile" style="--c:#2F6B5E">O</span><div class="inf"><b>Open Shelf</b><em>EN</em><small>openshelf.example · 1 in library</small></div><span class="st" style="--k:var(--dn)">Online</span><svg width="18" height="18" style="color:var(--mu)"><use href="#i-chevr"/></svg></div>
+                <div class="s-src"><span class="tile" style="--c:#6B3F7C">H</span><div class="inf"><b>Hikari Novels</b><em>JA</em><small>hikari.example · None yet</small></div><span class="st" style="--k:#9A5B00">Slow</span><svg width="18" height="18" style="color:var(--mu)"><use href="#i-chevr"/></svg></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="s-sec">Quick lists</div>
+              <div class="s-quick">
+                <div><svg width="22" height="22"><use href="#i-star"/></svg><b>Popular</b><small>Top novels from every source</small></div>
+                <div><svg width="22" height="22"><use href="#i-clock"/></svg><b>Latest updates</b><small>New chapters, newest first</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="s-tab">
+            <span><svg width="22" height="22"><use href="#i-lib"/></svg>Library</span>
+            <span class="on"><svg width="22" height="22"><use href="#i-globe"/></svg>Sources</span>
+            <span><svg width="22" height="22"><use href="#i-clock"/></svg>History</span>
+            <span><svg width="22" height="22"><use href="#i-sliders"/></svg>Settings</span>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CLEAN TEXT ═════════ -->
+<section class="feature" id="clean">
+  <div class="wrap">
+    <div class="copy reveal">
+      <span class="eyebrow">Hide &amp; replace</span>
+      <h2>The story, without the noise.</h2>
+      <p class="lede">Web chapters come with baggage: site watermarks, translator asides, runs of dots. Write a rule once — plain text or a pattern — and Chapterly strips or rewrites it in every chapter, everywhere, or just for one novel.</p>
+      <ul class="points">
+        <li><span class="ic"><svg width="18" height="18"><use href="#i-eraser"/></svg></span><div><b>Live preview</b><span>See exactly what's hidden and what replaces it before you save.</span></div></li>
+        <li><span class="ic"><svg width="18" height="18"><use href="#i-refresh"/></svg></span><div><b>Always reversible</b><span>Downloaded chapters keep their original text — switch a rule off to bring it back.</span></div></li>
+      </ul>
+    </div>
+    <div class="visual reveal" role="img" aria-label="The Hide and replace text screen with rules for site watermarks, translator notes, long dot runs and US spelling, plus a preview of the cleaned paragraph.">
+      <div class="device" aria-hidden="true"><div class="frame">
+        <div class="scr">
+          <div class="s-nav" style="align-items:center;justify-content:flex-start;gap:4px">
+            <span class="s-ib"><svg width="22" height="22"><use href="#i-chev"/></svg></span>
+            <b style="font-size:17px;flex:1">Hide &amp; replace text</b>
+            <span class="s-ib" style="color:var(--ac)"><svg width="22" height="22"><use href="#i-plus"/></svg></span>
+          </div>
+          <div class="s-body" style="padding-top:14px;gap:16px">
+            <p class="s-mu" style="margin:0;font-size:13px;line-height:1.5">Rules run top to bottom on chapter text before it’s shown and read aloud.</p>
+            <div class="s-list s-rules">
+              <div class="rule"><div><b>Site watermark</b><code>Read the latest chapters at \S+</code></div><span class="tag">Hide</span><span class="tog on"></span></div>
+              <div class="rule"><div><b>Translator notes</b><code>\(TL:[^)]*\)</code></div><span class="tag">Hide</span><span class="tog on"></span></div>
+              <div class="rule"><div><b>Long dot runs</b><code>\.{4,} → …</code></div><span class="tag">Replace</span><span class="tog on"></span></div>
+              <div class="rule"><div><b>US spelling</b><code>colour → color</code></div><span class="tag">Replace</span><span class="tog"></span></div>
+            </div>
+            <div class="s-sec">Preview</div>
+            <div class="s-prev">The lantern on her pack had burned down to a blue thread <del>(TL: a cold, flameless light)</del>. She did not trust it to last until the inn. <del>Read the latest chapters at emberlibrary.example</del></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ BENTO ═════════ -->
+<section class="bento-sec" id="more">
+  <div class="wrap">
+    <div class="bento-head reveal">
+      <span class="eyebrow">And the details</span>
+      <h2>Small things, done carefully.</h2>
+      <p class="lede">Chapterly is built for people who read a lot, every day. These are the parts you'll notice on day thirty.</p>
+    </div>
+    <div class="bento">
+      <article class="card c3 reveal">
+        <h3>Offline, for real</h3>
+        <p>Download whole novels or just the next few chapters. On a plane or underground, your Library and every saved chapter still open instantly.</p>
+        <div class="demo">
+          <div class="offline-demo"><svg width="18" height="18"><use href="#i-wifioff"/></svg>You’re offline. Downloaded novels and chapters still work.</div>
+          <ul class="dl-list">
+            <li><span>The Lantern Cartographer</span><span>40 of 48 downloaded</span></li>
+            <li><span>Ashes of the Ninth Court</span><span>All 312 downloaded</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="card c3 reveal">
+        <h3>Private by design</h3>
+        <p>Lock Chapterly behind Face ID, your fingerprint or a PIN, so your shelf is yours alone.</p>
+        <div class="demo lock-demo">
+          <div class="lock-tile"><img src="assets/icon.svg" alt=""></div>
+          <div class="lock-copy"><b>Unlock Chapterly</b><span>Use your fingerprint or face to continue</span>
+            <div class="pin" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+        </div>
+      </article>
+      <article class="card c2 reveal">
+        <h3>Three page themes</h3>
+        <p>Bright for daytime, sepia for long sessions, dark for bed.</p>
+        <div class="demo themes-demo">
+          <div style="background:#FFFFFF;color:#1C1D21;box-shadow:inset 0 0 0 1px #E6E8EC">Aa<small>Light</small></div>
+          <div style="background:#F5EDDC;color:#3A2E22">Aa<small>Sepia</small></div>
+          <div style="background:#121317;color:#D8DAE0">Aa<small>Dark</small></div>
+        </div>
+      </article>
+      <article class="card c2 reveal">
+        <h3>Reading stats</h3>
+        <p>A quiet tally, never a nag.</p>
+        <div class="demo stats-demo">
+          <div><b>37</b><span>chapters this week</span></div>
+          <div><b>6</b><span>day streak</span></div>
+          <div><b>14 h</b><span>listened</span></div>
+        </div>
+      </article>
+      <article class="card c2 reveal">
+        <h3>Never miss a release</h3>
+        <p>Updates land in your Library, newest first.</p>
+        <div class="demo new-demo">
+          <div class="row"><span class="cv" style="background:#7C2F3A"></span><div>Ashes of the Ninth Court<small>12 new chapters</small></div><span class="badge">NEW</span></div>
+          <div class="row"><span class="cv" style="background:#2F4B7C"></span><div>The Lantern Cartographer<small>3 new chapters</small></div><span class="badge">NEW</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ GALLERY ═════════ -->
+<section class="gallery-sec" aria-labelledby="gal-h">
+  <div class="wrap head">
+    <div><span class="eyebrow">Light &amp; dark</span><h2 id="gal-h">Comfortable at any hour.</h2></div>
+    <p class="lede" style="max-width:26em;margin:0">Every screen follows your phone's appearance — or pick a side in Settings.</p>
+  </div>
+  <div class="gallery">
+    <figure>
+      <div class="device" role="img" aria-label="Library screen in dark mode"><div class="frame" aria-hidden="true">
+        <div class="scr dark">
+          <div class="s-top"></div>
+          <div class="s-head"><h4 class="s-h1">Library</h4><div class="s-icons"><span class="s-ib chip"><svg width="22" height="22"><use href="#i-sun"/></svg></span><span class="s-ib"><svg width="22" height="22"><use href="#i-refresh"/></svg></span><span class="s-ib"><svg width="22" height="22"><use href="#i-search"/></svg></span></div></div>
+          <div class="s-body">
+            <div class="s-chips"><span>All · 6</span><span class="on">Reading · 3</span><span>Finished · 2</span></div>
+            <div class="s-grid">
+              <div><div class="cov" style="--c:#2F4B7C"><b>The Lantern Cartographer</b><small>M. Ardent</small><span class="nw">3 new</span></div><div class="s-bar"><i style="width:94%"></i></div><div class="nm">The Lantern Cartographer</div><div class="pr">45 / 48</div></div>
+              <div><div class="cov" style="--c:#7C2F3A"><b>Ashes of the Ninth Court</b><small>Ilse Varn</small><span class="nw">12 new</span></div><div class="s-bar"><i style="width:38%"></i></div><div class="nm">Ashes of the Ninth Court</div><div class="pr">120 / 312</div></div>
+              <div><div class="cov" style="--c:#2F6B5E"><b>The Quiet Engine</b><small>Tomas Reyl</small></div><div class="s-bar"><i style="width:14%"></i></div><div class="nm">The Quiet Engine</div><div class="pr">12 / 86</div></div>
+              <div><div class="cov" style="--c:#6B4F2F"><b>Seven Moons Over Kesh</b><small>Anya Dorr</small></div><div class="s-bar"><i style="width:100%;background:var(--dn)"></i></div><div class="nm">Seven Moons Over Kesh</div><div class="pr">Finished · 86 ch</div></div>
+              <div><div class="cov" style="--c:#4A3B7C"><b>Saltmarsh Academy</b><small>R. Halloway</small></div><div class="s-bar"><i style="width:0"></i></div><div class="nm">Saltmarsh Academy</div><div class="pr">140 chapters</div></div>
+              <div><div class="cov" style="--c:#3B5B2F"><b>A Thousand Doors</b><small>Kei Morrow</small></div><div class="s-bar"><i style="width:100%;background:var(--dn)"></i></div><div class="nm">A Thousand Doors</div><div class="pr">Finished · 230 ch</div></div>
+            </div>
+          </div>
+          <div class="s-tab"><span class="on"><svg width="22" height="22"><use href="#i-lib"/></svg>Library</span><span><svg width="22" height="22"><use href="#i-globe"/></svg>Sources</span><span><svg width="22" height="22"><use href="#i-clock"/></svg>History</span><span><svg width="22" height="22"><use href="#i-sliders"/></svg>Settings</span></div>
+        </div>
+      </div></div>
+      <figcaption>Library · dark</figcaption>
+    </figure>
+    <figure>
+      <div class="device" role="img" aria-label="Reader in light theme"><div class="frame" aria-hidden="true">
+        <div class="scr r-light">
+          <div class="s-rhead"><span class="s-ib"><svg width="22" height="22"><use href="#i-chev"/></svg></span><div class="t"><small>The Lantern Cartographer</small><b>47 · What the Tide Kept</b></div><span class="s-ib aa">Aa</span><span class="s-ib"><svg width="22" height="22"><use href="#i-head"/></svg></span></div>
+          <div class="s-text" style="--rf:Lora,serif">
+            <header><small>Chapter 47</small><h5>What the Tide Kept</h5><i></i></header>
+            <p>The marker post was older than it looked. Salt had eaten the wood into soft grey ridges, and the rag tied to it was not a rag at all but a strip of oilcloth, folded and stitched shut.</p>
+            <p>Wren worked the stitches loose with her thumbnail. Inside was a scrap of chart no wider than her palm — the same hand, the same blue ink.</p>
+          </div>
+          <div class="s-foot"><span>47 / 48</span><div class="s-bar"><i style="width:40%"></i></div><span>40%</span></div>
+        </div>
+      </div></div>
+      <figcaption>Reader · light, Lora</figcaption>
+    </figure>
+    <figure>
+      <div class="device" role="img" aria-label="Novel page in dark mode"><div class="frame" aria-hidden="true">
+        <div class="scr dark">
+          <div class="s-nav"><span class="s-ib"><svg width="22" height="22"><use href="#i-chev"/></svg></span><div style="display:flex;gap:2px"><span class="s-ib"><svg width="22" height="22"><use href="#i-dl"/></svg></span><span class="s-ib"><svg width="22" height="22"><use href="#i-more"/></svg></span></div></div>
+          <div class="s-body" style="gap:16px">
+            <div class="s-nd"><div class="cov" style="--c:#7C2F3A"><b>Ashes of the Ninth Court</b><small style="font-size:9px">Ilse Varn</small></div><div style="padding-top:4px"><h5>Ashes of the Ninth Court</h5><div class="s-mu" style="margin-top:6px">Ilse Varn</div><div class="s-tags"><span>Ongoing</span><span>312 ch</span><span>Quillpost</span></div></div></div>
+            <div class="s-cont"><div class="go"><b>Continue · Ch. 121</b><small>12 new since you last read</small></div><div class="bk"><svg width="22" height="22"><use href="#i-bookmark"/></svg></div></div>
+            <div style="display:flex;align-items:center;gap:10px"><div class="s-bar" style="flex:1"><i style="width:38%"></i></div><span class="s-mu" style="font-size:12px">120 / 312 read</span></div>
+            <div>
+              <div class="s-chh"><b>Chapters</b><small>12 unread · all downloaded</small></div>
+              <div class="s-chs">
+                <div><span class="n">132</span><span class="tt"><b>The Ninth Seal</b><small>Downloaded · Today</small></span><span class="badge">NEW</span></div>
+                <div><span class="n">131</span><span class="tt"><b>Embers in the Vault</b><small>Downloaded · Today</small></span><span class="badge">NEW</span></div>
+                <div><span class="n">130</span><span class="tt"><b>A Court Without Kings</b><small>Downloaded · Yesterday</small></span><span class="badge">NEW</span></div>
+                <div class="rd"><span class="n">120</span><span class="tt"><b>Smoke Over Varn</b><small>Read · 2 days ago</small></span><svg width="18" height="18" style="color:var(--dn)"><use href="#i-check"/></svg></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <figcaption>Novel · dark</figcaption>
+    </figure>
+    <figure>
+      <div class="device" role="img" aria-label="Reader in dark theme with read-aloud highlight"><div class="frame" aria-hidden="true">
+        <div class="scr r-dark">
+          <div class="s-rhead"><span class="s-ib"><svg width="22" height="22"><use href="#i-chev"/></svg></span><div class="t"><small>The Lantern Cartographer</small><b>46 · The Salt Road</b></div><span class="s-ib aa">Aa</span><span class="s-ib act"><svg width="22" height="22"><use href="#i-head"/></svg></span></div>
+          <div class="s-text" style="--rf:'Atkinson Hyperlegible',sans-serif">
+            <header><small>Chapter 46</small><h5>The Salt Road</h5><i></i></header>
+            <p>She walked until the light came up pink over the water. Gulls lifted from the crust in long, complaining lines. <mark>Far ahead, a single post leaned out of the salt, and a rag tied to it snapped in the wind.</mark></p>
+            <p>It was a marker. Someone had come this way before her, and recently. Wren touched the chart through her coat and kept walking.</p>
+          </div>
+          <div class="s-foot"><span>46 / 48</span><div class="s-bar"><i style="width:88%"></i></div><span>88%</span></div>
+        </div>
+      </div></div>
+      <figcaption>Read aloud · dark, Atkinson</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════════ CTA ═════════ -->
+<section class="cta" id="download">
+  <div class="wrap reveal">
+    <img class="app-icon" src="assets/icon.svg" alt="Chapterly app icon" width="112" height="112">
+    <h2>Your next chapter<br>is waiting.</h2>
+    <p class="lede">Available for iPhone and Android.</p>
+    <div class="ctas">
+      <!-- TODO: replace hrefs with store listings -->
+      <a class="btn btn-primary store" href="#download"><svg width="20" height="20"><use href="#i-apple"/></svg><span><small>Download on the</small><span>App Store</span></span></a>
+      <a class="btn btn-ghost store" href="#download"><svg width="18" height="18"><use href="#i-gplay"/></svg><span><small>Get it on</small><span>Google Play</span></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="30" height="30">Chapterly</a>
+    <nav aria-label="Footer">
+      <a href="#library">Library</a>
+      <a href="#reader">Reader</a>
+      <a href="#sources">Sources</a>
+    </nav>
+    <span>© <span id="yr">2026</span> Chapterly</span>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
