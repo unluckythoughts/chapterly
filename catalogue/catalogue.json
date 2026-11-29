@@ -41,7 +41,6 @@
 			"list.title": "h3.novel-title a",
 			"list.link": "h3.novel-title a@href",
 			"list.cover": "img.cover@src",
-			"list.coverReplace": "",
 			"list.nextPage": "ul.pagination li.next a@href",
 			"search.url": "/novel-list/search?keyword={query}&page={page}",
 			"search.item": ".archive .list .row",
